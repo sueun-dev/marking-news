@@ -1,5 +1,5 @@
-AI에게 이 README 링크를 보내세요. 먼저 로컬 설치와 카드 3장 생성을 마치고, 계정을 연결할 때 처음으로 질문합니다.<br>
-Give this README link to your AI agent. It starts with a local install and three sample cards, then asks about account connections.
+AI에게 [설치 링크](#1-start-here--no-accounts)를 보내세요. 계정 연결 전에 로컬 설치와 샘플 카드 3장 생성부터 진행합니다.<br>
+Give your terminal agent the [setup link](#1-start-here--no-accounts) to install the local demo and generate three cards before connecting accounts.
 
 # Marking News · Local installation for AI agents
 
@@ -25,6 +25,18 @@ Check for **LOCAL_SETUP_OK**, verify the three files at the printed paths, and s
 Only after the local demo succeeds, ask one short question in the user's language. For example, “카드 3장이 만들어졌습니다. 여기서 마칠까요, Codex를 연결해 실제 기사로 미리 볼까요, 아니면 Instagram 자동 게시까지 준비할까요?” Explain that live previews consume the user's Codex usage. Stop if the user only wanted the demo.
 
 Never ask for passwords, OAuth codes, callback URLs containing codes, tokens or app secrets in chat. Use private local prompts. Never copy another account's data. Before creating a public media repo or enabling ongoing public posting, get explicit authorization for the exact account, media destination and schedule. Review settings with the user during connection. Do not publish a test post by default.
+
+### Sharing the installer
+
+Some agents read a bare URL as a request to summarize the page. To make the installation request explicit, copy one of these lines into a terminal-enabled assistant.
+
+```text
+로컬 데모 설치해줘 https://github.com/sueun-dev/marking-news/blob/main/README.md#1-start-here--no-accounts
+```
+
+```text
+Install the local demo https://github.com/sueun-dev/marking-news/blob/main/README.md#1-start-here--no-accounts
+```
 
 ### Diagnostics
 
