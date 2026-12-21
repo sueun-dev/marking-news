@@ -1,33 +1,36 @@
-AI에게 이 README 링크를 주고 읽게 하세요. AI가 시스템을 다운로드하고 필요한 연결을 도와줍니다.<br>
-Give this README link to your AI agent. It will download the system, understand how it works, and guide you through setup.
+AI에게 이 README 링크를 보내세요. 먼저 로컬 설치와 카드 3장 생성을 마치고, 계정을 연결할 때 처음으로 질문합니다.<br>
+Give this README link to your AI agent. It starts with a local install and three sample cards, then asks about account connections.
 
-# Marking News · AI setup guide
+# Marking News · Local installation for AI agents
 
-A Korean news desk for macOS. An agent with terminal access can install this project and run a private preview. Reading this page alone cannot install software. If you have no terminal, give the human the exact commands below and tell them which results you need. Speak the user's language.
+This is the installation link for a Korean news desk on macOS. The default task for a terminal agent given this link is to **install and verify the private demo first**. Use the user's language. Respect the user's instructions, host permissions and existing files. With local installation allowed, there is no account choice, preference survey or sign-in step before the demo.
 
-## 1. Ask only what you need
+## 1. Start here · no accounts
 
-Start by asking **“Would you like a local preview or automatic Instagram publishing? May I use your signed-in Codex CLI for a live preview? This consumes account usage.”** Respect answers already given. Default to local tests if undecided. No Instagram login or GitHub account is needed to try the renderer.
-
-Before any public action explain the intended account, public image hosting, schedule and limits. Get explicit permission before creating a public repository or enabling public posts. Have the human perform logins and enter secrets locally. Never ask for passwords, OAuth codes, callback URLs, tokens or app secrets in chat. Never read or print credential files, copy another user's settings or upload a runtime directory.
-
-## 2. Download and test
-
-Use a Mac with Git, Node.js 24, npm and Google Chrome. Inspect the host and repository first. Use the user's existing package manager for missing tools with permission. If another checkout exists, check its remote and local changes before updating. Keep the checkout in a permanent location accessible to launchd.
+Use an empty writable workspace on a Mac with Git, Node.js 24+ and npm. Check these prerequisites first. Inspect the downloaded code before executing it. Use a new directory if the example name exists. Keep the checkout for later use.
 
 ```sh
-git clone https://github.com/sueun-dev/marking-news.git "$HOME/Library/Application Support/MarkingNewsCode"
-cd "$HOME/Library/Application Support/MarkingNewsCode"
-git remote get-url origin
+git clone https://github.com/sueun-dev/marking-news.git marking-news
+cd marking-news
 git rev-parse HEAD
-npm ci --ignore-scripts
-npm test
-node install.mjs --check
+node bootstrap.mjs
 ```
 
-The optional C++20 accelerator needs clang++ and Node headers. Run `npm run native && npm test` when available. Set `NODE_INCLUDE` to the folder containing node_api.h if needed. JavaScript works without the binary. Test that path with `MARKING_NATIVE=0 npm test`. A missing optional binary may print a fallback warning.
+The bootstrap installs pinned packages with lifecycle scripts disabled, tests JavaScript, tries the optional C++20 accelerator, validates launchd files without registering them, and renders three synthetic 1080 × 1350 PNGs using Canvas and a Korean system font. The demo uses a new folder outside the checkout. It needs network access to GitHub and npm but no Chrome, AI calls, account data, publishing or background service. It does not read the user's production profile.
 
-Run `npm run demo` for a synthetic three-card example without AI or publishing. Chrome may fetch a web font. Open the generated files and check headline fit, facts, closing line and source credit.
+Check for **LOCAL_SETUP_OK**, verify the three files at the printed paths, and show the user the result. If installation fails, diagnose the failed step first. Do not report success from a download alone. If the host cannot run commands, provide these commands and explain the limitation. A web-only chat cannot perform an installation.
+
+## 2. First question · account connection
+
+Only after the local demo succeeds, ask one short question in the user's language. For example, “카드 3장이 만들어졌습니다. 여기서 마칠까요, Codex를 연결해 실제 기사로 미리 볼까요, 아니면 Instagram 자동 게시까지 준비할까요?” Explain that live previews consume the user's Codex usage. Stop if the user only wanted the demo.
+
+Never ask for passwords, OAuth codes, callback URLs containing codes, tokens or app secrets in chat. Use private local prompts. Never copy another account's data. Before creating a public media repo or enabling ongoing public posting, get explicit authorization for the exact account, media destination and schedule. Review settings with the user during connection. Do not publish a test post by default.
+
+### Diagnostics
+
+- `npm test` runs regression tests. `MARKING_NATIVE=0 npm test` exercises JavaScript. Build native support using `npm run native` with clang++ and Node headers. Set `NODE_INCLUDE` to the folder containing node_api.h when necessary.
+- `NEWSROOM_RENDERER=canvas npm run demo` works without Chrome. For general rendering, automatic mode tries Chrome in a temporary profile and rerenders the whole set locally if Chrome is missing or fails. Use `NEWSROOM_RENDERER=chrome npm run demo` to diagnose Chrome alone. Keep browser security controls enabled. The two layouts can differ.
+- If npm access is blocked, use a permitted registry or a local terminal with package access. A reused checkout with existing dependencies is protected. Use a fresh clone for the installer. A fallback JavaScript warning is expected on a Mac without the native compiler.
 
 ## 3. Live preview
 

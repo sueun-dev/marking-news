@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @marking.news 자동 뉴스룸
+// 자동 뉴스룸
 //   node newsroom.mjs tick [--dry-run]        한 바퀴: 수집→묶기→판단→검증→작성→검수→렌더→게시 (launchd가 2분마다 실행)
 //   node newsroom.mjs status                  소스 상태, 최근 이슈, 지금 뜨는 후보
 //   node newsroom.mjs story <id>              이슈 하나의 기사·판단·원고·검수·기록

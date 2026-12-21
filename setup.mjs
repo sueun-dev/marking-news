@@ -37,9 +37,11 @@ async function main(){
       console.log('Saved profile. Publishing OFF.');
     }finally{rl.close()}
   }else if(cmd==='doctor'){
+    const fontReady=await import('./lib/canvas.mjs').then(m=>m.checkFont()).catch(()=>false);
+    check('Optional Chrome',()=>fs.existsSync(CHROME));
     const required=[
       check('Node 24+',()=>Number(process.versions.node.split('.')[0])>=24),
-      check('Chrome',()=>fs.existsSync(CHROME)),
+      check('Korean Canvas renderer',()=>fontReady),
       check('Codex CLI',()=>run(CODEX,['--version'])),
       check('Codex login',()=>{run(CODEX,['login','status']);return true})
     ];
