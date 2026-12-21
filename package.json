@@ -1,0 +1,20 @@
+{
+  "name": "marking-news",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "native": "sh lib/native/build.sh",
+    "doctor": "node setup.mjs doctor",
+    "preview": "node setup.mjs preview",
+    "setup": "node setup.mjs configure",
+    "status": "node newsroom.mjs schedule",
+    "demo": "node demo.mjs"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

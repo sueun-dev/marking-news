@@ -1,0 +1,16 @@
+{
+  "_note": "임시 시작 목록. 소스 선정(티어·백업·RSS 유무)은 따로 논의해서 확정한다. tier 1=공식·통신사, 2=주요 언론사, 3=커뮤니티·SNS(단독 게시 금지). group이 같으면 같은 회사로 보고 교차확인 1곳으로 센다. llm: none=제목·본문을 AI에 넣지 않음(매칭·교차확인에만 사용), title=제목만, full=RSS 요약까지.",
+  "sources": [
+    { "id": "yna",        "name": "연합뉴스",   "group": "yonhap",   "tier": 1, "kind": "wire",      "llm": "none", "interval": 120, "urls": ["https://www.yna.co.kr/rss/news.xml"] },
+    { "id": "newsis",     "name": "뉴시스",     "group": "newsis",   "tier": 1, "kind": "wire",      "llm": "full", "interval": 120, "urls": ["https://newsis.com/RSS/sokbo.xml"] },
+    { "id": "yonhaptv",   "name": "연합뉴스TV", "group": "yonhap",   "tier": 2, "kind": "broadcast", "llm": "full", "interval": 180, "urls": ["https://www.yonhapnewstv.co.kr/browse/feed/"] },
+    { "id": "sbs",        "name": "SBS 뉴스",   "group": "sbs",      "tier": 2, "kind": "broadcast", "llm": "full", "interval": 300, "urls": ["https://news.sbs.co.kr/news/SectionRssFeed.do?sectionId=01&plink=RSSREADER"] },
+    { "id": "donga",      "name": "동아일보",   "group": "donga",    "tier": 2, "kind": "daily",     "llm": "full", "interval": 300, "urls": ["https://rss.donga.com/total.xml"] },
+    { "id": "chosun",     "name": "조선일보",   "group": "chosun",   "tier": 2, "kind": "daily",     "llm": "full", "interval": 300, "urls": ["https://www.chosun.com/arc/outboundfeeds/rss/?outputType=xml"] },
+    { "id": "khan",       "name": "경향신문",   "group": "khan",     "tier": 2, "kind": "daily",     "llm": "full", "interval": 300, "urls": ["https://www.khan.co.kr/rss/rssdata/total_news.xml"] },
+    { "id": "hani",       "name": "한겨레",     "group": "hani",     "tier": 2, "kind": "daily",     "llm": "full", "interval": 300, "urls": ["https://www.hani.co.kr/rss/"] },
+    { "id": "hankyung",   "name": "한국경제",   "group": "hankyung", "tier": 2, "kind": "economy",   "llm": "full", "interval": 300, "urls": ["https://www.hankyung.com/feed/all-news"] },
+    { "id": "mk",         "name": "매일경제",   "group": "mk",       "tier": 2, "kind": "economy",   "llm": "full", "interval": 300, "urls": ["https://www.mk.co.kr/rss/30000001/"] },
+    { "id": "etnews",     "name": "전자신문",   "group": "etnews",   "tier": 2, "kind": "it",        "llm": "full", "interval": 600, "urls": ["https://rss.etnews.com/Section901.xml"] }
+  ]
+}

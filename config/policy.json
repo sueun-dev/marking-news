@@ -1,0 +1,157 @@
+{
+  "brand": {
+    "name": "뉴스룸",
+    "handle": "@your_newsroom",
+    "tag": "#뉴스룸"
+  },
+  "theme": "dark",
+  "categories": {
+    "정치": {
+      "color": "#4C6EF5",
+      "tag": "#정치뉴스"
+    },
+    "경제": {
+      "color": "#12B886",
+      "tag": "#경제뉴스"
+    },
+    "사회": {
+      "color": "#FD7E14",
+      "tag": "#사회뉴스"
+    },
+    "국제": {
+      "color": "#845EF7",
+      "tag": "#국제뉴스"
+    },
+    "IT·과학": {
+      "color": "#15AABF",
+      "tag": "#IT뉴스"
+    },
+    "재난·안전": {
+      "color": "#FA5252",
+      "tag": "#재난안전"
+    },
+    "생활·문화": {
+      "color": "#F06595",
+      "tag": "#생활뉴스"
+    },
+    "스포츠": {
+      "color": "#82C91E",
+      "tag": "#스포츠뉴스"
+    }
+  },
+  "detect": {
+    "window_minutes": 90,
+    "min_groups_for_issue": 3,
+    "breaking_title_pattern": "\\[\\s*(속보|1보|긴급)\\s*\\]|\\(\\s*속보\\s*\\)|^속보\\s",
+    "max_story_age_hours": 6,
+    "min_newsworthiness": 7,
+    "min_newsworthiness_breaking": 6,
+    "retriage_after_new_groups": 2,
+    "max_triages_per_story": 3
+  },
+  "cluster": {
+    "threshold": 0.37,
+    "lookback_hours": 24,
+    "followup_lookback_hours": 72,
+    "followup_threshold": 0.34,
+    "merge_threshold": 0.33
+  },
+  "verify": {
+    "_rule": "1차 출처 1곳으로 게시 가능 = 공식 발표 또는 통신사 [속보]. 사건·사고/인물/수치 포함은 서로 다른 회사 2곳 이상 교차확인. 3티어는 단독 게시 금지(확인 건수에도 안 셈).",
+    "single_source_ok_kinds": [
+      "official"
+    ],
+    "single_source_ok_breaking_wire": true,
+    "cross_check_types": [
+      "incident",
+      "person",
+      "numbers"
+    ],
+    "min_independent_groups_for_cross": 2,
+    "tier3_counts": false
+  },
+  "publish": {
+    "auto": false,
+    "max_posts_per_day": 15,
+    "max_breaking_extra": 3,
+    "slots_kst": [
+      "06:30",
+      "07:30",
+      "08:30",
+      "10:30",
+      "11:40",
+      "12:40",
+      "14:30",
+      "16:30",
+      "18:00",
+      "19:30",
+      "21:00",
+      "22:30"
+    ],
+    "topics": [
+      "밤사이 주요 뉴스",
+      "출근길 화제",
+      "경제·사회",
+      "오전 주요 이슈",
+      "점심 전 화제",
+      "생활 밀착",
+      "경제·IT·국제",
+      "오후 주요 이슈",
+      "퇴근길 뉴스",
+      "논쟁·화제",
+      "오늘의 핵심",
+      "밤에 읽는 뉴스"
+    ],
+    "close_kst": "23:30",
+    "prepare_minutes": 25,
+    "min_gap_minutes": 45,
+    "slides_breaking_max": 3,
+    "slides_min": 3,
+    "slides_max": 5
+  },
+  "llm": {
+    "triage_effort": "low",
+    "write_effort": "high",
+    "proof_effort": "medium",
+    "max_revisions": 2
+  },
+  "sensitive": {
+    "suicide": "hold",
+    "minor_crime": "allow_strict",
+    "sexual_crime": "allow_strict",
+    "election": "allow_strict",
+    "disaster": "allow_strict",
+    "_values": "hold=자동 게시하지 않고 보류, allow_strict=추가 규칙을 걸고 게시"
+  },
+  "elections": [
+    {
+      "name": "제23대 국회의원 선거",
+      "date": "2028-04-12",
+      "campaign_start": "2028-03-30"
+    }
+  ],
+  "hashtags": {
+    "min": 5,
+    "max": 10,
+    "banned": [
+      "#선팔",
+      "#맞팔",
+      "#좋아요반사",
+      "#팔로우",
+      "#follow",
+      "#follow4follow",
+      "#l4l",
+      "#좋반",
+      "#소통",
+      "#자살",
+      "#극단적선택",
+      "#일상",
+      "#데일리"
+    ]
+  },
+  "copy": {
+    "max_verbatim_chars": 25,
+    "max_direct_quotes": 1,
+    "max_quote_chars": 40
+  }
+}
